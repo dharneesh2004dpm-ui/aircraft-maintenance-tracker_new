@@ -4,6 +4,9 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import AircraftList from "./pages/AircraftList";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
+import AircraftDetail from "./pages/AircraftDetail";
+import Logbook from "./pages/Logbook";
+import Tasks from "./pages/Tasks";
 
 export default function App() {
   return (
@@ -19,6 +22,9 @@ export default function App() {
         >
           <Route path="/" element={<Dashboard />} />
           <Route path="/aircraft" element={<AircraftList />} />
+          <Route path="/aircraft/:id" element={<AircraftDetail />} />
+          <Route path="/tasks" element={<Tasks />} />
+          <Route path="/logbook" element={<Logbook />} />
         </Route>
       </Routes>
     </BrowserRouter>
