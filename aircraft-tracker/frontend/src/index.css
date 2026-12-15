@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f8; color: #222; }
+
+.navbar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; background: #0f2a43; color: #fff; padding: 12px 24px; }
+.navbar a { color: #cfe3f5; text-decoration: none; }
+.navbar a.active { color: #fff; font-weight: bold; border-bottom: 2px solid #fff; }
+.navbar .spacer { flex: 1; }
+
+.container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+.card { background: #fff; border-radius: 8px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e5e5e5; white-space: nowrap; }
+
+input, select, textarea { padding: 8px; margin: 4px 8px 4px 0; border: 1px solid #bbb; border-radius: 4px; font-size: 14px; }
+button { padding: 8px 14px; border: 0; border-radius: 4px; background: #1f6feb; color: #fff; cursor: pointer; font-size: 14px; }
+button.danger { background: #d32f2f; }
+button.secondary { background: #6b7280; }
+a.link-btn { color: #1f6feb; text-decoration: none; }
+
+.error { color: #b00020; margin: 8px 0; }
+.success { color: #2e7d32; margin: 8px 0; }
+
+.badge { padding: 2px 10px; border-radius: 12px; color: #fff; font-size: 12px; }
+.badge.overdue { background: #d32f2f; }
+.badge.due_soon { background: #f57c00; }
+.badge.upcoming { background: #2e7d32; }
+.badge.inactive { background: #757575; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.kpi { background: #fff; border-radius: 8px; padding: 16px; text-align: center; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.kpi h2 { margin: 0; font-size: 32px; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+
+.modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; }
+.modal { background: #fff; padding: 20px; border-radius: 8px; width: 420px; max-width: 95%; }
+.login-box { max-width: 360px; margin: 80px auto; }
+
+@media print { .navbar, button, .no-print { display: none !important; } }
