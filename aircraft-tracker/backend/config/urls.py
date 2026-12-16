@@ -21,6 +21,7 @@ from rest_framework.routers import DefaultRouter
 from accounts.views import LoginView
 from fleet.views import AircraftViewSet
 from maintenance.views import LogEntryViewSet, MaintenanceTaskViewSet
+from maintenance.views import DashboardView, LogEntryViewSet, MaintenanceTaskViewSet
 
 router = DefaultRouter()
 router.register("aircraft", AircraftViewSet)
@@ -31,4 +32,5 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/login/", LoginView.as_view()),
     path("api/", include(router.urls)),
+    path("api/dashboard/", DashboardView.as_view()),
 ]

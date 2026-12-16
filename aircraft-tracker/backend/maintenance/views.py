@@ -1,3 +1,7 @@
+from rest_framework.views import APIView
+
+from fleet.models import Aircraft
+from .utils import get_status
 from datetime import date, timedelta
 
 from django.db.models import Q
@@ -102,3 +106,37 @@ class LogEntryViewSet(viewsets.ReadOnlyModelViewSet):
                 | Q(task__aircraft__registration__icontains=params["search"])
             )
         return queryset
+class DashboardView(APIView):
+    def get(self, request):
+        tasks = MaintenanceTask.objects.select_related("aircraft")
+
+        by_status = {"overdue": 0, "due_soon": 0, "upcoming": 0, "inactive": 0}
+        by_category = {}
+        attention = []
+
+        for task in tasks:
+            status = get_status(task)
+            by_status[status] += 1
+            by_category[task.category] = by_category.get(task.category, 0) + 1
+            if status in ("overdue", "due_soon"):
+                attention.append(task)
+
+        hours_per_aircraft = [
+            {"registration": a.registration, "hours": float(a.total_flight_hours)}
+            for a in Aircraft.objects.order_by("registration")
+        ]
+        recent_logs = LogEntry.objects.select_related("task__aircraft", "performed_by").order_by(
+            "-performed_on", "-id"
+        )[:5]
+
+        return Response(
+            {
+                "aircraft_count": Aircraft.objects.count(),
+                "task_count": tasks.count(),
+                "by_status": by_status,
+                "by_category": [{"category": k, "count": v} for k, v in by_category.items()],
+                "hours_per_aircraft": hours_per_aircraft,
+                "attention": MaintenanceTaskSerializer(attention[:8], many=True).data,
+                "recent_logs": LogEntrySerializer(recent_logs, many=True).data,
+            }
+        )    
