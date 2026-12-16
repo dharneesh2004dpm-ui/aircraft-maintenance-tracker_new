@@ -22,15 +22,24 @@ from accounts.views import LoginView
 from fleet.views import AircraftViewSet
 from maintenance.views import LogEntryViewSet, MaintenanceTaskViewSet
 from maintenance.views import DashboardView, LogEntryViewSet, MaintenanceTaskViewSet
+from accounts.views import LoginView, UserViewSet
+from maintenance.views import DashboardView, LogEntryViewSet, MaintenanceTaskViewSet, TaskReportCSV 
+from accounts.views import LoginView, UserViewSet
 
 router = DefaultRouter()
 router.register("aircraft", AircraftViewSet)
 router.register("tasks", MaintenanceTaskViewSet)
 router.register("logs", LogEntryViewSet)
+router = DefaultRouter()
+router.register("aircraft", AircraftViewSet)
+router.register("tasks", MaintenanceTaskViewSet)
+router.register("logs", LogEntryViewSet)
+router.register("users", UserViewSet)
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/login/", LoginView.as_view()),
-    path("api/", include(router.urls)),
     path("api/dashboard/", DashboardView.as_view()),
+    path("api/reports/tasks.csv", TaskReportCSV.as_view()),
+    path("api/", include(router.urls)),
 ]

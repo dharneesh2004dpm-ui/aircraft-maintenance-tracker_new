@@ -13,6 +13,9 @@ from accounts.permissions import RolePermission
 
 from .models import LogEntry, MaintenanceTask
 from .serializers import CompleteSerializer, LogEntrySerializer, MaintenanceTaskSerializer
+import csv
+
+from django.http import HttpResponse
 
 
 class MaintenanceTaskViewSet(viewsets.ModelViewSet):
@@ -140,3 +143,24 @@ class DashboardView(APIView):
                 "recent_logs": LogEntrySerializer(recent_logs, many=True).data,
             }
         )    
+class TaskReportCSV(APIView):
+    def get(self, request):
+        tasks = MaintenanceTask.objects.select_related("aircraft").order_by("aircraft__registration", "title")
+        aircraft_id = request.query_params.get("aircraft")
+        wanted_status = request.query_params.get("status")
+        if aircraft_id:
+            tasks = tasks.filter(aircraft_id=aircraft_id)
+
+        response = HttpResponse(content_type="text/csv")
+        response["Content-Disposition"] = 'attachment; filename="maintenance_report.csv"'
+        writer = csv.writer(response)
+        writer.writerow(["Aircraft", "Task", "Category", "Status", "Next due date", "Next due hours",
+                         "Last done date", "Last done hours"])
+        for task in tasks:
+            status = get_status(task)
+            if wanted_status and status != wanted_status:
+                continue
+            writer.writerow([task.aircraft.registration, task.title, task.category, status,
+                             task.next_due_date or "", task.next_due_hours or "",
+                             task.last_done_date or "", task.last_done_hours or ""])
+        return response

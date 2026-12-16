@@ -110,7 +110,15 @@ class ApiTests(TestCase):
             {"performed_on": date.today().isoformat(), "hours_at_completion": "100.0", "remarks": "ok"},
             format="json",
         )
+        
         self.assertEqual(response.status_code, 200)
         task.refresh_from_db()
         self.assertEqual(task.next_due_hours, Decimal("150.0"))
         self.assertEqual(task.logs.count(), 1)
+    def test_csv_report(self):
+        response = self.client_for(self.viewer).get("/api/reports/tasks.csv")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "text/csv")
+
+    def test_users_endpoint_is_admin_only(self):
+        self.assertEqual(self.client_for(self.engineer).get("/api/users/").status_code, 403)

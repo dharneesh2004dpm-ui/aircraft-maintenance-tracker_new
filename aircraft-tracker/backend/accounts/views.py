@@ -2,6 +2,11 @@ from rest_framework.authentication import TokenAuthentication  # noqa: F401
 from rest_framework.authtoken.models import Token
 from rest_framework.authtoken.views import ObtainAuthToken
 from rest_framework.response import Response
+from rest_framework import mixins, viewsets
+
+from .models import User
+from .permissions import IsAdminRole
+from .serializers import UserSerializer
 
 
 class LoginView(ObtainAuthToken):
@@ -16,3 +21,14 @@ class LoginView(ObtainAuthToken):
         return Response(
             {"token": token.key, "username": user.username, "role": user.effective_role}
         )
+class UserViewSet(
+    mixins.ListModelMixin,
+    mixins.RetrieveModelMixin,
+    mixins.UpdateModelMixin,
+    viewsets.GenericViewSet,
+):
+    """Admin only: list users and change their role (new users are added from Django admin)."""
+
+    queryset = User.objects.order_by("username")
+    serializer_class = UserSerializer
+    permission_classes = [IsAdminRole]

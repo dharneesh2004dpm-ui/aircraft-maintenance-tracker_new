@@ -7,6 +7,8 @@ import Login from "./pages/Login";
 import AircraftDetail from "./pages/AircraftDetail";
 import Logbook from "./pages/Logbook";
 import Tasks from "./pages/Tasks";
+import Reports from "./pages/Reports";
+import Users from "./pages/Users";
 
 export default function App() {
   return (
@@ -25,6 +27,8 @@ export default function App() {
           <Route path="/aircraft/:id" element={<AircraftDetail />} />
           <Route path="/tasks" element={<Tasks />} />
           <Route path="/logbook" element={<Logbook />} />
+          <Route path="/reports" element={<Reports />} />
+          <Route path="/users" element={<Users />} />
         </Route>
       </Routes>
     </BrowserRouter>
